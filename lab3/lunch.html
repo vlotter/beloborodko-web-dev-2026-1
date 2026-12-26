@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Собрать ланч · ЛанчБокс</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/form.css">
+    <script src="js/static.js" defer></script>
+</head>
+<body data-lab="3">
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1>
+                <a class="brand" href="index.html">
+                    <img src="favicon.svg" width="44" height="44" alt="">
+                    ЛанчБокс
+                </a>
+            </h1>
+            <nav class="site-nav" aria-label="Основное меню">
+                <a href="index.html">О нас</a>
+                <a class="active" aria-current="page" href="lunch.html">Собрать ланч</a>
+                <a href="index.html#popular">Популярное</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="menu-group" id="soup">
+            <h2>Выберите суп</h2>
+            <div class="dish-grid">
+                <div class="dish" data-dish="gazpacho">
+                    <img src="../assets/menu/soups/gazpacho.jpg" alt="Гаспачо" loading="lazy">
+                    <p class="dish-price">195 ₽</p>
+                    <p class="dish-name">Гаспачо</p>
+                    <p class="dish-count">350 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish" data-dish="mushroom_soup">
+                    <img src="../assets/menu/soups/mushroom_soup.jpg" alt="Грибной суп-пюре" loading="lazy">
+                    <p class="dish-price">185 ₽</p>
+                    <p class="dish-name">Грибной суп-пюре</p>
+                    <p class="dish-count">330 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish" data-dish="norwegian_soup">
+                    <img src="../assets/menu/soups/norwegian_soup.jpg" alt="Норвежский суп" loading="lazy">
+                    <p class="dish-price">270 ₽</p>
+                    <p class="dish-name">Норвежский суп</p>
+                    <p class="dish-count">330 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+            </div>
+        </section>
+        <section class="menu-group" id="main-course">
+            <h2>Выберите главное блюдо</h2>
+            <div class="dish-grid">
+                <div class="dish" data-dish="lasagna">
+                    <img src="../assets/menu/main_course/lasagna.jpg" alt="Лазанья" loading="lazy">
+                    <p class="dish-price">385 ₽</p>
+                    <p class="dish-name">Лазанья</p>
+                    <p class="dish-count">310 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish" data-dish="shrimppasta">
+                    <img src="../assets/menu/main_course/shrimppasta.jpg" alt="Паста с креветками" loading="lazy">
+                    <p class="dish-price">410 ₽</p>
+                    <p class="dish-name">Паста с креветками</p>
+                    <p class="dish-count">300 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish" data-dish="friedpotatoeswithmushrooms1">
+                    <img src="../assets/menu/main_course/friedpotatoeswithmushrooms1.jpg" alt="Картофель жареный с грибами" loading="lazy">
+                    <p class="dish-price">150 ₽</p>
+                    <p class="dish-name">Картофель жареный с грибами</p>
+                    <p class="dish-count">250 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+            </div>
+        </section>
+        <section class="menu-group" id="drink">
+            <h2>Выберите напиток</h2>
+            <div class="dish-grid">
+                <div class="dish" data-dish="orangejuice">
+                    <img src="../assets/menu/beverages/orangejuice.jpg" alt="Апельсиновый сок" loading="lazy">
+                    <p class="dish-price">120 ₽</p>
+                    <p class="dish-name">Апельсиновый сок</p>
+                    <p class="dish-count">300 мл</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish" data-dish="applejuice">
+                    <img src="../assets/menu/beverages/applejuice.jpg" alt="Яблочный сок" loading="lazy">
+                    <p class="dish-price">90 ₽</p>
+                    <p class="dish-name">Яблочный сок</p>
+                    <p class="dish-count">300 мл</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish" data-dish="carrotjuice">
+                    <img src="../assets/menu/beverages/carrotjuice.jpg" alt="Морковный сок" loading="lazy">
+                    <p class="dish-price">110 ₽</p>
+                    <p class="dish-name">Морковный сок</p>
+                    <p class="dish-count">300 мл</p>
+                    <button type="button">Добавить</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section class="order" id="order">
+        <h2>Сделать заказ</h2>
+        <form id="order-form" method="post" action="https://httpbin.org/post" autocomplete="off">
+            <div>
+                <h3>Ваш заказ</h3>
+                <label for="pick-soup">Суп</label>
+                <select id="pick-soup" name="soup" required>
+                    <option value="">Выберите суп</option>
+                    <option value="gazpacho">Гаспачо</option>
+                    <option value="mushroom_soup">Грибной суп-пюре</option>
+                    <option value="norwegian_soup">Норвежский суп</option>
+                </select>
+                <label for="pick-main-course">Главное блюдо</label>
+                <select id="pick-main-course" name="main-course" required>
+                    <option value="">Выберите главное блюдо</option>
+                    <option value="lasagna">Лазанья</option>
+                    <option value="shrimppasta">Паста с креветками</option>
+                    <option value="friedpotatoeswithmushrooms1">Картофель жареный с грибами</option>
+                </select>
+                <label for="pick-drink">Напиток</label>
+                <select id="pick-drink" name="drink" required>
+                    <option value="">Выберите напиток</option>
+                    <option value="orangejuice">Апельсиновый сок</option>
+                    <option value="applejuice">Яблочный сок</option>
+                    <option value="carrotjuice">Морковный сок</option>
+                </select>
+                <label for="comment">Комментарии к заказу</label>
+                <textarea name="comment" id="comment" rows="5" maxlength="2000" placeholder="Например, соус отдельно"></textarea>
+            </div>
+            <div>
+                <h3>Ваши данные</h3>
+                <small>Учебная форма отправит данные на httpbin.org. Используйте вымышленные данные.</small>
+                <label for="full-name">Имя</label>
+                <input type="text" name="full_name" id="full-name" required maxlength="150" pattern=".*\S.*">
+                <label for="email">Электронная почта</label>
+                <input type="email" name="email" id="email" required maxlength="254">
+                <div class="choice">
+                    <input type="checkbox" name="subscribe" id="subscribe" value="1" checked>
+                    <label for="subscribe">Получать информацию о скидках и акциях</label>
+                </div>
+                <label for="phone">Номер телефона</label>
+                <input type="tel" name="phone" id="phone" required maxlength="32" pattern=".*[0-9].*">
+                <label for="address">Адрес доставки</label>
+                <input type="text" name="delivery_address" id="address" required maxlength="500" pattern=".*\S.*">
+                <small>Доставляем только по Москве.</small>
+                <fieldset>
+                    <legend>Время доставки</legend>
+                    <div class="choice">
+                        <input type="radio" name="delivery_type" value="now" id="now" required>
+                        <label for="now">Как можно скорее</label>
+                    </div>
+                    <div class="choice">
+                        <input type="radio" name="delivery_type" value="by_time" id="by-time" required>
+                        <label for="by-time">К указанному времени</label>
+                    </div>
+                </fieldset>
+                <label for="time">Укажите время доставки</label>
+                <input type="time" name="delivery_time" id="time" min="07:00" max="23:00" step="300">
+                <small>Доставляем с 7:00 до 23:00 по Москве с шагом 5 минут.</small>
+                <div class="order-actions">
+                    <button type="reset">Сбросить</button>
+                    <button type="submit">Отправить</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <footer class="site-footer" id="contacts">
+        <div class="container footer-inner">
+            <p class="footer-name">ЛанчБокс</p>
+            <p>Москва, ежедневно с 7:00 до 23:00</p>
+            <p><a href="tel:+74950000000">+7 (495) 000-00-00</a></p>
+            <p><a href="mailto:hello@lunchbox.example">hello@lunchbox.example</a></p>
+        </div>
+    </footer>
+</body>
+</html>

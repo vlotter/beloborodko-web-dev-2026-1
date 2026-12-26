@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.sqlite*
+*.db
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

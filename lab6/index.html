@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ЛанчБокс готовит и доставляет бизнес-ланчи по Москве. Выберите блюда из меню и соберите обед к своему перерыву.">
+    <title>Бизнес-ланчи в Москве · ЛанчБокс</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body data-lab="6">
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1>
+                <a class="brand" href="index.html">
+                    <img src="favicon.svg" width="44" height="44" alt="">
+                    ЛанчБокс
+                </a>
+            </h1>
+            <nav class="site-nav" aria-label="Основное меню">
+                <a class="active" aria-current="page" href="index.html">О нас</a>
+                <a href="lunch.html">Собрать ланч</a>
+                <a href="#popular">Популярное</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="about" id="about">
+            <div class="about-copy">
+                <p class="eyebrow">Доставка по Москве</p>
+                <h2>Бизнес-ланч<br> <span>на ваш вкус</span></h2>
+                <p>В ЛанчБоксе мы каждый день готовим супы, горячие блюда и свежие салаты. Соберите обед из любимых блюд, а мы привезём его к вашему перерыву.</p>
+                <a class="cta" href="lunch.html">
+                    Собрать ланч
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </a>
+            </div>
+            <img class="about-image" src="../assets/lunch.jpg" width="760" height="570" alt="Готовые блюда для бизнес-ланча">
+        </section>
+
+        <section class="advantages">
+            <h2>Почему выбирают нас</h2>
+            <ul>
+                <li>
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                        <path d="M6 21h20M3 25h26M5 21a11 11 0 0 1 22 0M16 10V6m-3 0h6m-9 11c.8-1.7 2-2.5 3.5-3"></path>
+                    </svg>
+                    <h3>Готовим сегодня</h3>
+                    <p>Каждое утро варим бульон, запекаем мясо и нарезаем овощи на своей кухне.</p>
+                </li>
+                <li>
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                        <rect x="3" y="5" width="26" height="22" rx="5"></rect>
+                        <path d="M17 5v22m0-11h12M7.5 16l2 2 3.5-4"></path>
+                    </svg>
+                    <h3>Вы решаете, что на обед</h3>
+                    <p>Сочетайте блюда из разных разделов меню. У каждого указаны порция и цена.</p>
+                </li>
+                <li>
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                        <circle cx="16" cy="16" r="12.5"></circle>
+                        <path d="M16 8v8l5 3"></path>
+                    </svg>
+                    <h3>Привозим к перерыву</h3>
+                    <p>Укажите удобное время доставки или выберите ближайшее свободное окно.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="popular" id="popular">
+            <h2>Популярные блюда</h2>
+            <table aria-label="Пять популярных блюд, размер порции и цена">
+                <thead>
+                    <tr>
+                        <th scope="col">№</th>
+                        <th scope="col">Блюдо</th>
+                        <th scope="col">Порция</th>
+                        <th scope="col">Цена</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <th scope="row">Лазанья</th>
+                        <td>310 г</td>
+                        <td>385 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <th scope="row">Том Ям с креветками</th>
+                        <td>650 г</td>
+                        <td>650 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <th scope="row">Картофель жареный с грибами</th>
+                        <td>250 г</td>
+                        <td>150 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <th scope="row">Норвежский суп</th>
+                        <td>330 г</td>
+                        <td>270 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <th scope="row">Апельсиновый сок</th>
+                        <td>300 мл</td>
+                        <td>120 ₽</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contacts">
+        <div class="container footer-inner">
+            <p class="footer-name">ЛанчБокс</p>
+            <p>Москва, ежедневно с 7:00 до 23:00</p>
+            <p><a href="tel:+74950000000">+7 (495) 000-00-00</a></p>
+            <p><a href="mailto:hello@lunchbox.example">hello@lunchbox.example</a></p>
+        </div>
+    </footer>
+</body>
+</html>

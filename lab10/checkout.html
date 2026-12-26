@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформить заказ · ЛанчБокс</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/form.css">
+    <script src="js/api.js" defer></script>
+    <script src="js/client.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/combo.js" defer></script>
+    <script src="js/selection.js" defer></script>
+    <script src="js/form.js" defer></script>
+</head>
+<body data-lab="10">
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1>
+                <a class="brand" href="index.html">
+                    <img src="favicon.svg" width="44" height="44" alt="">
+                    ЛанчБокс
+                </a>
+            </h1>
+            <nav class="site-nav" aria-label="Основное меню">
+                <a href="about.html">О нас</a>
+                <a href="lunch.html">Собрать ланч</a>
+                <a class="active" aria-current="page" href="checkout.html">Оформить заказ</a>
+                <a href="orders.html">Заказы</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="menu-group">
+            <h2>Состав заказа</h2>
+            <p id="menu-status" role="status">Загружаем меню…</p>
+            <p id="empty" hidden>Ничего не выбрано. Чтобы добавить блюда в заказ, перейдите на страницу <a href="lunch.html">Собрать ланч</a>.</p>
+            <div class="dish-grid" id="selection"></div>
+        </section>
+    </main>
+
+    <section class="order" id="order">
+        <h2>Оформление заказа</h2>
+        <form id="order-form" method="post" action="../labs/api/orders" autocomplete="off">
+            <div>
+                <h3>Ваш заказ</h3>
+                <p id="no-dishes">Ничего не выбрано</p>
+                <div id="summary" hidden>
+                    <dl>
+                        <div data-group="soup" data-placeholder="Не выбран">
+                            <dt>Суп</dt>
+                            <dd>
+                                <span></span>
+                                <b></b>
+                            </dd>
+                        </div>
+                        <div data-group="main-course" data-placeholder="Не выбрано">
+                            <dt>Главное блюдо</dt>
+                            <dd>
+                                <span></span>
+                                <b></b>
+                            </dd>
+                        </div>
+                        <div data-group="salad" data-placeholder="Не выбран">
+                            <dt>Салат или стартер</dt>
+                            <dd>
+                                <span></span>
+                                <b></b>
+                            </dd>
+                        </div>
+                        <div data-group="drink" data-placeholder="Не выбран">
+                            <dt>Напиток</dt>
+                            <dd>
+                                <span></span>
+                                <b></b>
+                            </dd>
+                        </div>
+                        <div data-group="dessert" data-placeholder="Не выбран">
+                            <dt>Десерт</dt>
+                            <dd>
+                                <span></span>
+                                <b></b>
+                            </dd>
+                        </div>
+                    </dl>
+                    <p class="bill">Стоимость заказа <strong id="total">0 ₽</strong></p>
+                </div>
+                <label for="comment">Комментарии к заказу</label>
+                <textarea name="comment" id="comment" rows="5" maxlength="2000" placeholder="Например, соус отдельно"></textarea>
+            </div>
+            <div>
+                <h3>Ваши данные</h3>
+                <small>Учебный заказ. Используйте вымышленные данные.</small>
+                <label for="full-name">Имя</label>
+                <input type="text" name="full_name" id="full-name" required maxlength="150" pattern=".*\S.*">
+                <label for="email">Электронная почта</label>
+                <input type="email" name="email" id="email" required maxlength="254">
+                <div class="choice">
+                    <input type="checkbox" name="subscribe" id="subscribe" value="1" checked>
+                    <label for="subscribe">Получать информацию о скидках и акциях</label>
+                </div>
+                <label for="phone">Номер телефона</label>
+                <input type="tel" name="phone" id="phone" required maxlength="32" pattern=".*[0-9].*">
+                <label for="address">Адрес доставки</label>
+                <input type="text" name="delivery_address" id="address" required maxlength="500" pattern=".*\S.*">
+                <small>Доставляем только по Москве.</small>
+                <fieldset>
+                    <legend>Время доставки</legend>
+                    <div class="choice">
+                        <input type="radio" name="delivery_type" value="now" id="now" required>
+                        <label for="now">Как можно скорее</label>
+                    </div>
+                    <div class="choice">
+                        <input type="radio" name="delivery_type" value="by_time" id="by-time" required>
+                        <label for="by-time">К указанному времени</label>
+                    </div>
+                </fieldset>
+                <label for="time">Укажите время доставки</label>
+                <input type="time" name="delivery_time" id="time" min="07:00" max="23:00" step="300">
+                <small>Доставляем с 7:00 до 23:00 по Москве с шагом 5 минут.</small>
+                <div class="order-actions">
+                    <button type="reset">Сбросить</button>
+                    <button type="submit">Отправить</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <footer class="site-footer" id="contacts">
+        <div class="container footer-inner">
+            <p class="footer-name">ЛанчБокс</p>
+            <p>Москва, ежедневно с 7:00 до 23:00</p>
+            <p><a href="tel:+74950000000">+7 (495) 000-00-00</a></p>
+            <p><a href="mailto:hello@lunchbox.example">hello@lunchbox.example</a></p>
+        </div>
+    </footer>
+</body>
+</html>

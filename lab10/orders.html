@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказы · ЛанчБокс</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/orders.css">
+    <script src="js/api.js" defer></script>
+    <script src="js/client.js" defer></script>
+    <script src="js/orders.js" defer></script>
+</head>
+<body data-lab="10">
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1>
+                <a class="brand" href="index.html">
+                    <img src="favicon.svg" width="44" height="44" alt="">
+                    ЛанчБокс
+                </a>
+            </h1>
+            <nav class="site-nav" aria-label="Основное меню">
+                <a href="about.html">О нас</a>
+                <a href="lunch.html">Собрать ланч</a>
+                <a href="checkout.html">Оформить заказ</a>
+                <a class="active" aria-current="page" href="orders.html">Заказы</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="history" aria-labelledby="history-title">
+            <h2 id="history-title">Заказы</h2>
+            <p id="history-message" role="status" tabindex="-1">Загружаем заказы…</p>
+            <button class="cta" id="reload-orders" type="button" hidden>
+                Повторить загрузку
+            </button>
+            <div class="history-empty" hidden>
+                <img src="favicon.svg" width="72" height="72" alt="">
+                <h3>У вас пока нет заказов</h3>
+                <p>Здесь появятся состав, стоимость и время доставки каждого ланча.</p>
+                <a class="cta" href="lunch.html">Собрать ланч</a>
+            </div>
+            <table class="history-table" aria-label="История заказов" hidden>
+                <thead>
+                    <tr>
+                        <th scope="col">№</th>
+                        <th scope="col">Дата оформления</th>
+                        <th scope="col">Состав заказа</th>
+                        <th scope="col">Стоимость</th>
+                        <th scope="col">Время доставки</th>
+                        <th scope="col">Действия</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <template id="order-actions">
+            <div class="history-actions">
+                <button type="button" data-action="view" title="Подробнее" aria-label="Подробнее">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
+                <button type="button" data-action="edit" title="Редактирование" aria-label="Редактирование">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1 1-5Zm10-10 4 4M13 21h8"></path>
+                    </svg>
+                </button>
+                <button type="button" data-action="delete" title="Удаление" aria-label="Удаление">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"></path>
+                    </svg>
+                </button>
+            </div>
+        </template>
+
+        <dialog class="order-modal" aria-labelledby="order-title">
+            <div class="order-heading">
+                <h3 id="order-title">Заказ</h3>
+                <button class="order-close" type="button" aria-label="Закрыть">×</button>
+            </div>
+            <dl id="order-info"></dl>
+            <p id="order-question" hidden></p>
+            <form id="edit-order" method="dialog">
+                <fieldset id="order-fields" hidden disabled>
+                    <legend>Данные доставки</legend>
+                    <label for="order-name">Имя</label>
+                    <input id="order-name" name="full_name" type="text" autocomplete="name" required>
+                    <label for="order-email">Электронная почта</label>
+                    <input id="order-email" name="email" type="email" autocomplete="email" required>
+                    <label for="order-phone">Телефон</label>
+                    <input id="order-phone" name="phone" type="tel" autocomplete="tel" required>
+                    <label for="order-address">Адрес доставки</label>
+                    <input id="order-address" name="delivery_address" type="text" autocomplete="address-line1" required>
+                    <label for="order-type">Когда доставить</label>
+                    <select id="order-type" name="delivery_type" required>
+                        <option value="" disabled>Выберите время доставки</option>
+                        <option value="now">Как можно скорее</option>
+                        <option value="by_time">Ко времени</option>
+                    </select>
+                    <label for="order-time">Время доставки по Москве (07:00–23:00)</label>
+                    <input id="order-time" name="delivery_time" type="time" min="07:00" max="23:00" step="300">
+                    <label for="order-comment">Комментарий</label>
+                    <textarea id="order-comment" name="comment" rows="2"></textarea>
+                </fieldset>
+                <p id="order-error" role="alert"></p>
+                <div class="order-buttons">
+                    <button type="button" class="order-cancel">Отмена</button>
+                    <button type="submit" class="cta" id="order-confirm">Ок</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+
+    <footer class="site-footer" id="contacts">
+        <div class="container footer-inner">
+            <p class="footer-name">ЛанчБокс</p>
+            <p>Москва, ежедневно с 7:00 до 23:00</p>
+            <p><a href="tel:+74950000000">+7 (495) 000-00-00</a></p>
+            <p><a href="mailto:hello@lunchbox.example">hello@lunchbox.example</a></p>
+        </div>
+    </footer>
+</body>
+</html>

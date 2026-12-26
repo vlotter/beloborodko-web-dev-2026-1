@@ -1,0 +1,77 @@
+:root {
+    --accent: tomato;
+    --bs-body-font-family: "Manrope", Arial, sans-serif;
+    --bs-body-color: #191919;
+    --bs-secondary-rgb: 85, 85, 85;
+    --bs-link-color-rgb: 25, 25, 25;
+    --bs-link-hover-color-rgb: 255, 99, 71;
+}
+
+.brand, .display-2, .display-5, .display-6, .h4, .h5 {
+    font-weight: 800;
+    letter-spacing: -0.045em;
+}
+
+.nav-link {
+    color: var(--bs-body-color);
+}
+
+.nav-link:hover, .nav-link:focus-visible, h1 span, .line-icon {
+    color: var(--accent);
+}
+
+.line-icon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.hero h1 {
+    line-height: 1.04;
+}
+
+.hero .lead {
+    max-width: 34rem;
+    margin-inline: auto;
+}
+
+.hero-images {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    aspect-ratio: 4 / 3;
+}
+
+.hero-images img:first-child {
+    grid-row: span 2;
+}
+
+.btn-order {
+    --bs-btn-color: black;
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-color: white;
+    --bs-btn-hover-bg: black;
+    --bs-btn-hover-border-color: white;
+    --bs-btn-active-color: black;
+    --bs-btn-active-bg: white;
+    --bs-btn-active-border-color: black;
+    --bs-btn-focus-shadow-rgb: 255, 99, 71;
+    font-weight: 800;
+}
+
+.btn-order .line-icon {
+    color: inherit;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem rgb(255 99 71 / 25%);
+}
+
+@media (min-width: 992px) {
+    .hero .lead {
+        margin-inline: 0;
+    }
+}

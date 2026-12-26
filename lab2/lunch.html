@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Собрать ланч · ЛанчБокс</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <script src="js/preview.js" defer></script>
+</head>
+<body data-lab="2">
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1>
+                <a class="brand" href="index.html">
+                    <img src="favicon.svg" width="44" height="44" alt="">
+                    ЛанчБокс
+                </a>
+            </h1>
+            <nav class="site-nav" aria-label="Основное меню">
+                <a href="index.html">О нас</a>
+                <a class="active" aria-current="page" href="lunch.html">Собрать ланч</a>
+                <a href="index.html#popular">Популярное</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="menu-group" id="soup">
+            <h2>Выберите суп</h2>
+            <div class="dish-grid">
+                <div class="dish" data-dish="gazpacho">
+                    <img src="../assets/menu/soups/gazpacho.jpg" alt="Гаспачо" loading="lazy">
+                    <p class="dish-price">195 ₽</p>
+                    <p class="dish-name">Гаспачо</p>
+                    <p class="dish-count">350 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish" data-dish="mushroom_soup">
+                    <img src="../assets/menu/soups/mushroom_soup.jpg" alt="Грибной суп-пюре" loading="lazy">
+                    <p class="dish-price">185 ₽</p>
+                    <p class="dish-name">Грибной суп-пюре</p>
+                    <p class="dish-count">330 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish" data-dish="norwegian_soup">
+                    <img src="../assets/menu/soups/norwegian_soup.jpg" alt="Норвежский суп" loading="lazy">
+                    <p class="dish-price">270 ₽</p>
+                    <p class="dish-name">Норвежский суп</p>
+                    <p class="dish-count">330 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+            </div>
+        </section>
+        <section class="menu-group" id="main-course">
+            <h2>Выберите главное блюдо</h2>
+            <div class="dish-grid">
+                <div class="dish" data-dish="lasagna">
+                    <img src="../assets/menu/main_course/lasagna.jpg" alt="Лазанья" loading="lazy">
+                    <p class="dish-price">385 ₽</p>
+                    <p class="dish-name">Лазанья</p>
+                    <p class="dish-count">310 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish" data-dish="shrimppasta">
+                    <img src="../assets/menu/main_course/shrimppasta.jpg" alt="Паста с креветками" loading="lazy">
+                    <p class="dish-price">410 ₽</p>
+                    <p class="dish-name">Паста с креветками</p>
+                    <p class="dish-count">300 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish" data-dish="friedpotatoeswithmushrooms1">
+                    <img src="../assets/menu/main_course/friedpotatoeswithmushrooms1.jpg" alt="Картофель жареный с грибами" loading="lazy">
+                    <p class="dish-price">150 ₽</p>
+                    <p class="dish-name">Картофель жареный с грибами</p>
+                    <p class="dish-count">250 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+            </div>
+        </section>
+        <section class="menu-group" id="drink">
+            <h2>Выберите напиток</h2>
+            <div class="dish-grid">
+                <div class="dish" data-dish="orangejuice">
+                    <img src="../assets/menu/beverages/orangejuice.jpg" alt="Апельсиновый сок" loading="lazy">
+                    <p class="dish-price">120 ₽</p>
+                    <p class="dish-name">Апельсиновый сок</p>
+                    <p class="dish-count">300 мл</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish" data-dish="applejuice">
+                    <img src="../assets/menu/beverages/applejuice.jpg" alt="Яблочный сок" loading="lazy">
+                    <p class="dish-price">90 ₽</p>
+                    <p class="dish-name">Яблочный сок</p>
+                    <p class="dish-count">300 мл</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish" data-dish="carrotjuice">
+                    <img src="../assets/menu/beverages/carrotjuice.jpg" alt="Морковный сок" loading="lazy">
+                    <p class="dish-price">110 ₽</p>
+                    <p class="dish-name">Морковный сок</p>
+                    <p class="dish-count">300 мл</p>
+                    <button type="button">Добавить</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contacts">
+        <div class="container footer-inner">
+            <p class="footer-name">ЛанчБокс</p>
+            <p>Москва, ежедневно с 7:00 до 23:00</p>
+            <p><a href="tel:+74950000000">+7 (495) 000-00-00</a></p>
+            <p><a href="mailto:hello@lunchbox.example">hello@lunchbox.example</a></p>
+        </div>
+    </footer>
+</body>
+</html>

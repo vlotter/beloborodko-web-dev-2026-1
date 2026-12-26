@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Собрать ланч · ЛанчБокс</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <script src="js/api.js" defer></script>
+    <script src="js/client.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/filters.js" defer></script>
+    <script src="js/combo.js" defer></script>
+    <script src="js/selection.js" defer></script>
+</head>
+<body data-lab="9">
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1>
+                <a class="brand" href="index.html">
+                    <img src="favicon.svg" width="44" height="44" alt="">
+                    ЛанчБокс
+                </a>
+            </h1>
+            <nav class="site-nav" aria-label="Основное меню">
+                <a href="index.html">О нас</a>
+                <a class="active" aria-current="page" href="lunch.html">Собрать ланч</a>
+                <a href="checkout.html">Оформить заказ</a>
+                <a href="orders.html">Заказы</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="combos">
+            <h2>Варианты ланча</h2>
+            <div class="combo-grid">
+                <div class="combo">
+                    <figure class="combo-item">
+                        <img src="../assets/icons/soup.png" alt="" width="56" height="56">
+                        <figcaption>Суп</figcaption>
+                    </figure>
+                    <figure class="combo-item">
+                        <img src="../assets/icons/main.png" alt="" width="56" height="56">
+                        <figcaption>Главное блюдо</figcaption>
+                    </figure>
+                    <figure class="combo-item">
+                        <img src="../assets/icons/salad.png" alt="" width="56" height="56">
+                        <figcaption>Салат</figcaption>
+                    </figure>
+                    <figure class="combo-item">
+                        <img src="../assets/icons/drink.png" alt="" width="56" height="56">
+                        <figcaption>Напиток</figcaption>
+                    </figure>
+                </div>
+                <div class="combo">
+                    <figure class="combo-item">
+                        <img src="../assets/icons/soup.png" alt="" width="56" height="56">
+                        <figcaption>Суп</figcaption>
+                    </figure>
+                    <figure class="combo-item">
+                        <img src="../assets/icons/main.png" alt="" width="56" height="56">
+                        <figcaption>Главное блюдо</figcaption>
+                    </figure>
+                    <figure class="combo-item">
+                        <img src="../assets/icons/drink.png" alt="" width="56" height="56">
+                        <figcaption>Напиток</figcaption>
+                    </figure>
+                </div>
+                <div class="combo">
+                    <figure class="combo-item">
+                        <img src="../assets/icons/soup.png" alt="" width="56" height="56">
+                        <figcaption>Суп</figcaption>
+                    </figure>
+                    <figure class="combo-item">
+                        <img src="../assets/icons/salad.png" alt="" width="56" height="56">
+                        <figcaption>Салат</figcaption>
+                    </figure>
+                    <figure class="combo-item">
+                        <img src="../assets/icons/drink.png" alt="" width="56" height="56">
+                        <figcaption>Напиток</figcaption>
+                    </figure>
+                </div>
+                <div class="combo">
+                    <figure class="combo-item">
+                        <img src="../assets/icons/main.png" alt="" width="56" height="56">
+                        <figcaption>Главное блюдо</figcaption>
+                    </figure>
+                    <figure class="combo-item">
+                        <img src="../assets/icons/salad.png" alt="" width="56" height="56">
+                        <figcaption>Салат</figcaption>
+                    </figure>
+                    <figure class="combo-item">
+                        <img src="../assets/icons/drink.png" alt="" width="56" height="56">
+                        <figcaption>Напиток</figcaption>
+                    </figure>
+                </div>
+                <div class="combo">
+                    <figure class="combo-item">
+                        <img src="../assets/icons/main.png" alt="" width="56" height="56">
+                        <figcaption>Главное блюдо</figcaption>
+                    </figure>
+                    <figure class="combo-item">
+                        <img src="../assets/icons/drink.png" alt="" width="56" height="56">
+                        <figcaption>Напиток</figcaption>
+                    </figure>
+                </div>
+                <div class="combo extra">
+                    <figure class="combo-item">
+                        <img src="../assets/icons/desert.png" alt="" width="56" height="56">
+                        <figcaption>Десерт<small>Можно добавить к любому ланчу</small></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+        <p id="menu-status" role="status">Загружаем меню…</p>
+        <section class="menu-group" id="soup">
+            <h2>Выберите суп</h2>
+            <div class="filters">
+                <button type="button" data-kind="fish" aria-pressed="false">рыбный</button>
+                <button type="button" data-kind="meat" aria-pressed="false">мясной</button>
+                <button type="button" data-kind="veg" aria-pressed="false">вегетарианский</button>
+            </div>
+            <div class="dish-grid"></div>
+        </section>
+        <section class="menu-group" id="main-course">
+            <h2>Выберите главное блюдо</h2>
+            <div class="filters">
+                <button type="button" data-kind="fish" aria-pressed="false">рыбное</button>
+                <button type="button" data-kind="meat" aria-pressed="false">мясное</button>
+                <button type="button" data-kind="veg" aria-pressed="false">вегетарианское</button>
+            </div>
+            <div class="dish-grid"></div>
+        </section>
+        <section class="menu-group" id="salad">
+            <h2>Выберите салат или стартер</h2>
+            <div class="filters">
+                <button type="button" data-kind="fish" aria-pressed="false">рыбный</button>
+                <button type="button" data-kind="meat" aria-pressed="false">мясной</button>
+                <button type="button" data-kind="veg" aria-pressed="false">вегетарианский</button>
+            </div>
+            <div class="dish-grid"></div>
+        </section>
+        <section class="menu-group" id="drink">
+            <h2>Выберите напиток</h2>
+            <div class="filters">
+                <button type="button" data-kind="cold" aria-pressed="false">холодный</button>
+                <button type="button" data-kind="hot" aria-pressed="false">горячий</button>
+            </div>
+            <div class="dish-grid"></div>
+        </section>
+        <section class="menu-group" id="dessert">
+            <h2>Выберите десерт</h2>
+            <div class="filters">
+                <button type="button" data-kind="small" aria-pressed="false">маленькая порция</button>
+                <button type="button" data-kind="medium" aria-pressed="false">средняя порция</button>
+                <button type="button" data-kind="large" aria-pressed="false">большая порция</button>
+            </div>
+            <div class="dish-grid"></div>
+        </section>
+    </main>
+
+    <aside id="checkout-bar" aria-label="Корзина" hidden>
+        <div class="container bar-content">
+            <div aria-live="polite">
+                <p>Стоимость заказа <strong id="total">0 ₽</strong></p>
+                <small id="tip"></small>
+            </div>
+            <a class="cta" id="checkout-link" role="link" aria-disabled="true">Перейти к оформлению</a>
+        </div>
+    </aside>
+
+    <footer class="site-footer" id="contacts">
+        <div class="container footer-inner">
+            <p class="footer-name">ЛанчБокс</p>
+            <p>Москва, ежедневно с 7:00 до 23:00</p>
+            <p><a href="tel:+74950000000">+7 (495) 000-00-00</a></p>
+            <p><a href="mailto:hello@lunchbox.example">hello@lunchbox.example</a></p>
+        </div>
+    </footer>
+</body>
+</html>
