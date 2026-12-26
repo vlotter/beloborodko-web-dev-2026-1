@@ -1,0 +1,27 @@
+name: Import verified lab sources
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-labs.yml']
+permissions:
+  contents: read
+jobs:
+  import:
+    if: github.event.before == '48c7249b1e1f13695df72e7c4e39e83627b90f18' && github.repository == 'vlotter/beloborodko-web-dev-2026-1'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verify and unpack the ten labs
+        run: |
+          echo '3a01f8efb1e69b7f338bb13c79533edd47cb27ab27ca413386e28937ef84177d  beloborodko-web-dev-2026-1.zip' | sha256sum -c -
+          unzip -q -n beloborodko-web-dev-2026-1.zip
+          test -s lab10/index.html
+          test -s .htmlhintrc
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- .gitignore .htmlhintrc README.md api.json assets eslint.config.mjs index.html lab* package.json run.py server.py start.cmd sw.js test_server.py
+          git rm --cached -- beloborodko-web-dev-2026-1.zip
+          git commit -m 'Publish ten lab directories and the local API'
+          git push origin HEAD:main
